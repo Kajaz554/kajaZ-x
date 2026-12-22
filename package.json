@@ -1,0 +1,75 @@
+{
+  "name": "kajaz-x",
+  "version": "1.9.2",
+  "description": "kajaZ-x WhatsApp Bot",
+  "main": "cypher.js",
+  "engines": {
+    "node": ">=22.5 <25"
+  },
+  "config": {
+    "allow-git": "all",
+    "allow-scripts": "all",
+    "allow-remote": "all"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon cypher.js",
+    "stop": "pkill -f \"node index.js\" || true",
+    "restart": "pkill -f \"node index.js\" || true; sleep 1; npm start",
+    "audit": "node scripts/audit-globals.js",
+    "lint": "eslint .",
+    "smoke": "node scripts/audit-globals.js && eslint . && node scripts/regression.js",
+    "test:phase3": "node scripts/test-phase3.js",
+    "test:commands": "node scripts/test-commands.js",
+    "test": "npm run smoke"
+  },
+  "author": "Kajaz554",
+  "allowScripts": {
+    "@whiskeysockets/baileys": true,
+    "core-js": true,
+    "protobufjs": true,
+    "sleep": true
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:@tristancage/baileys@6.8.9",
+    "adm-zip": "^0.5.16",
+    "archiver": "^8.0.0",
+    "audio-decode": "^2.2.3",
+    "awesome-phonenumber": "^7.4.0",
+    "axios": "^1.10.0",
+    "chalk": "^4.1.2",
+    "check-disk-space": "^3.3.1",
+    "cheerio": "^1.1.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "extract-zip": "^2.0.1",
+    "file-type": "^16.5.3",
+    "fluent-ffmpeg": "^2.1.3",
+    "google-tts-api": "^2.0.2",
+    "human-readable": "^0.2.1",
+    "jimp": "1.6.1",
+    "js-confuser": "^2.0.0",
+    "jspdf": "^3.0.1",
+    "lolcatjs": "^2.4.3",
+    "mathjs": "^14.6.0",
+    "megajs": "^1.3.2",
+    "multer": "^2.4.0",
+    "node-cache": "^5.1.2",
+    "node-fetch": "^2.7.0",
+    "node-os-utils": "^1.3.6",
+    "node-webpmux": "^3.1.0",
+    "pg": "^8.14.1",
+    "pino": "^8.14.1",
+    "sequelize": "^6.37.5",
+    "sharp": "^0.35.4",
+    "systeminformation": "^5.27.7",
+    "undici": "^7.29.0",
+    "yt-search": "^2.12.1",
+    "ytdl-core": "4.11.5"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "nodemon": "^2.0.19"
+  }
+}
